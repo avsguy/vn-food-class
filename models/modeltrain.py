@@ -22,7 +22,7 @@ import matplotlib.pyplot as plt
 # MODELS
 
 
-YOLO_MODELS = ["yolo11n-cls"]
+YOLO_MODELS = "yolo26n-cls"
 
 TORCHVISION_MODELS = [
     "resnet50",
@@ -31,7 +31,7 @@ TORCHVISION_MODELS = [
     "convnext_tiny"
 ]
 
-ALL_MODELS = YOLO_MODELS + TORCHVISION_MODELS
+ALL_MODELS = [YOLO_MODELS] + TORCHVISION_MODELS
 
 
 # ============================================================
@@ -104,7 +104,7 @@ def train_yolo(args, data):
 
     print("\nStarting YOLO training...", flush=True)
 
-    model = YOLO(args.model)
+    model = YOLO(args.model + ".pt")
 
     model.train(
         data=str(data),
@@ -577,7 +577,7 @@ def main():
 
     parser.add_argument(
         "--model",
-        default="yolo11n-cls",
+        default=YOLO_MODELS,
         choices=ALL_MODELS
     )
 
@@ -619,6 +619,12 @@ def main():
 
     else:
         train_torchvision(args, data)
+
+
+if __name__ == "__main__":
+    main()
+
+
 
 
 if __name__ == "__main__":
